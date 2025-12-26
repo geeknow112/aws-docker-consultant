@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS・Docker技術顧問 | スタートアップのインフラ自動化専門</title>
+    <meta name="description" content="元CTOによるAWS・Docker特化の技術顧問サービス。50名以下のスタートアップ向けにインフラ自動化でCTOを実務から解放します。月額20万円から。">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.1"><circle cx="30" cy="30" r="2"/></g></svg>');
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge::before {
+            content: '⭐';
+            animation: pulse 2s infinite;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .gradient {
+            background: linear-gradient(45deg, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-benefits {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .hero-benefits li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        .hero-benefits li::before {
+            content: '✓';
+            background: #10b981;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+        }
+
+        .tech-stack-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-stack-title {
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .tech-name {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .tech-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+        }
+
+        .floating-stat {
+            position: absolute;
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .floating-stat-1 {
+            top: -1rem;
+            right: -1rem;
+        }
+
+        .floating-stat-2 {
+            bottom: -1rem;
+            left: -1rem;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        /* Trust Indicators */
+        .trust-section {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .trust-title {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .trust-items {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-stat {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-items {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-mouse {
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            position: relative;
+            margin: 0 auto 0.5rem;
+        }
+
+        .scroll-mouse::before {
+            content: '';
+            width: 2px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 1px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; top: 6px; }
+            100% { opacity: 0; top: 20px; }
+        }
+
+        /* Common Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            padding: 6rem 0;
+            background: #f8fafc;
+        }
+
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .case-study-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .case-study-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study-icon {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .case-study-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study-meta {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .case-study-challenge,
+        .case-study-solution {
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study-challenge h4,
+        .case-study-solution h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .case-study-challenge h4::before {
+            content: '🔴';
+            font-size: 0.75rem;
+        }
+
+        .case-study-solution h4::before {
+            content: '🔵';
+            font-size: 0.75rem;
+        }
+
+        .case-study-challenge p,
+        .case-study-solution p {
+            font-size: 0.875rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .case-study-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(45deg, #f0f9ff, #ecfdf5);
+            border-radius: 12px;
+        }
+
+        .result-item {
+            text-align: center;
+        }
+
+        .result-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #059669;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .result-label small {
+            display: block;
+            font-size: 0.625rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .case-study-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .case-studies-cta {
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .case-studies-cta h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .case-studies-cta p {
+            font-size: 1.125rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-benefits {
+            list-style: none;
+        }
+
+        .service-benefits li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        .service-benefits li::before {
+            content: '•';
+            color: #10b981;
+            font-weight: bold;
+            margin-top: 0.125rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 6rem 0;
+            background: #f8fafc;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .pricing-header p {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .pricing-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #374151;
+            font-size: 0.875rem;
+        }
+
+        .feature:last-child {
+            border-bottom: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .pricing-guarantee {
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-guarantee h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-guarantee p {
+            font-size: 1.125rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: #1e293b;
+            color: white;
+        }
+
+        .contact .section-header h2 {
+            color: white;
+        }
+
+        .contact .section-header p {
+            color: #cbd5e1;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .contact-form-container h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-methods {
+            margin-bottom: 3rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .method-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-method h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-method p {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+        }
+
+        .contact-guarantee {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .guarantee-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .guarantee-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study-results {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-grid">
+                <!-- Left Column - Content -->
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        元CTO × AWS・Docker専門
+                    </div>
+
+                    <h1 class="hero-title">
+                        インフラを<span class="gradient">自動化</span>し、<br>
+                        CTOを実務から<span class="gradient">解放</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        50名以下のスタートアップ向け。AWS・Docker特化の技術顧問が、<strong>月額20万円</strong>で技術的な安心を提供します。
+                    </p>
+
+                    <ul class="hero-benefits">
+                        <li>サーバー管理からの解放</li>
+                        <li>インフラコスト40%削減</li>
+                        <li>障害対応時間75%短縮</li>
+                    </ul>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            無料相談を申し込む
+                            <span>→</span>
+                        </a>
+                        <a href="#case-studies" class="btn btn-secondary">
+                            実績を見る
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column - Visual -->
+                <div class="hero-visual">
+                    <div class="tech-stack-card">
+                        <h3 class="tech-stack-title">技術スタック</h3>
+                        <div class="tech-grid">
+                            <div class="tech-item">
+                                <span class="tech-icon">☁️</span>
+                                <div class="tech-name">AWS</div>
+                                <div class="tech-desc">10年の経験</div>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">🐳</span>
+                                <div class="tech-name">Docker</div>
+                                <div class="tech-desc">コンテナ化</div>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">🏗️</span>
+                                <div class="tech-name">Terraform</div>
+                                <div class="tech-desc">IaC</div>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">⚙️</span>
+                                <div class="tech-name">Kubernetes</div>
+                                <div class="tech-desc">オーケストレーション</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Stats -->
+                    <div class="floating-stat floating-stat-1">
+                        <span class="stat-label">支援実績</span>
+                        <span class="stat-value">50+ 社</span>
+                    </div>
+                    <div class="floating-stat floating-stat-2">
+                        <span class="stat-label">平均コスト削減</span>
+                        <span class="stat-value">40%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="trust-section">
+                <p class="trust-title">これまでに支援した業界</p>
+                <div class="trust-items">
+                    <div class="trust-item">
+                        <span>💻</span>
+                        SaaS・Webサービス
+                    </div>
+                    <div class="trust-item">
+                        <span>🛒</span>
+                        E-commerce
+                    </div>
+                    <div class="trust-item">
+                        <span>🏦</span>
+                        Fintech
+                    </div>
+                    <div class="trust-item">
+                        <span>🏥</span>
+                        Healthcare
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-mouse"></div>
+            <div style="font-size: 0.875rem;">スクロール</div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="case-studies">
+        <div class="container">
+            <div class="section-header">
+                <h2>実績・事例紹介</h2>
+                <p>様々な業界のスタートアップで実現した、具体的な成果をご紹介します。数値で証明された改善効果をご確認ください。</p>
+            </div>
+            
+            <div class="case-studies-grid">
+                <div class="case-study-card">
+                    <div class="case-study-header">
+                        <div class="case-study-icon">🛒</div>
+                        <div>
+                            <h3>E-commerce プラットフォームのAWS移行</h3>
+                            <div class="case-study-meta">E-commerce • 従業員30名 • 3ヶ月</div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-challenge">
+                        <h4>課題</h4>
+                        <p>オンプレミスサーバーの運用コストが高く、スケーラビリティに課題。ピーク時のトラフィック増加に対応できない状況。</p>
+                    </div>
+                    
+                    <div class="case-study-solution">
+                        <h4>解決策</h4>
+                        <p>AWS ECS + ALB + RDS構成への移行。Auto Scalingによる自動スケーリング、CloudFrontによるCDN導入。</p>
+                    </div>
+                    
+                    <div class="case-study-results">
+                        <div class="result-item">
+                            <div class="result-number">40%</div>
+                            <div class="result-label">コスト削減<br><small>月額サーバー費用</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">60%</div>
+                            <div class="result-label">パフォーマンス向上<br><small>ページ読み込み速度</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">99.9%</div>
+                            <div class="result-label">可用性向上<br><small>サービス稼働率</small></div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-tech">
+                        <span class="tech-tag">AWS ECS</span>
+                        <span class="tech-tag">ALB</span>
+                        <span class="tech-tag">RDS</span>
+                        <span class="tech-tag">CloudFront</span>
+                        <span class="tech-tag">Docker</span>
+                    </div>
+                </div>
+
+                <div class="case-study-card">
+                    <div class="case-study-header">
+                        <div class="case-study-icon">💻</div>
+                        <div>
+                            <h3>SaaS プラットフォームのDocker化</h3>
+                            <div class="case-study-meta">SaaS • 従業員25名 • 2ヶ月</div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-challenge">
+                        <h4>課題</h4>
+                        <p>デプロイに時間がかかり、環境差異によるバグが頻発。開発チームの生産性が低下。</p>
+                    </div>
+                    
+                    <div class="case-study-solution">
+                        <h4>解決策</h4>
+                        <p>Docker化によるコンテナ基盤構築。GitHub Actions + AWS ECSによるCI/CDパイプライン構築。</p>
+                    </div>
+                    
+                    <div class="case-study-results">
+                        <div class="result-item">
+                            <div class="result-number">80%</div>
+                            <div class="result-label">デプロイ時間短縮<br><small>2時間→20分に短縮</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">70%</div>
+                            <div class="result-label">バグ発生率減少<br><small>環境差異によるバグ</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">50%</div>
+                            <div class="result-label">開発速度向上<br><small>フィーチャーリリース頻度</small></div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-tech">
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">AWS ECS</span>
+                        <span class="tech-tag">GitHub Actions</span>
+                        <span class="tech-tag">Terraform</span>
+                    </div>
+                </div>
+
+                <div class="case-study-card">
+                    <div class="case-study-header">
+                        <div class="case-study-icon">🏦</div>
+                        <div>
+                            <h3>Fintech スタートアップのセキュリティ強化</h3>
+                            <div class="case-study-meta">Fintech • 従業員15名 • 4ヶ月</div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-challenge">
+                        <h4>課題</h4>
+                        <p>金融系サービスとして求められるセキュリティ基準を満たす必要があり、コンプライアンス対応が急務。</p>
+                    </div>
+                    
+                    <div class="case-study-solution">
+                        <h4>解決策</h4>
+                        <p>AWS WAF + CloudTrail + GuardDutyによるセキュリティ監視体制構築。SOC2準拠のインフラ設計。</p>
+                    </div>
+                    
+                    <div class="case-study-results">
+                        <div class="result-item">
+                            <div class="result-number">100%</div>
+                            <div class="result-label">セキュリティ監査<br><small>SOC2準拠達成</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">90%</div>
+                            <div class="result-label">脅威検知時間<br><small>平均検知時間短縮</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">2週間</div>
+                            <div class="result-label">コンプライアンス<br><small>監査対応期間短縮</small></div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-tech">
+                        <span class="tech-tag">AWS WAF</span>
+                        <span class="tech-tag">CloudTrail</span>
+                        <span class="tech-tag">GuardDuty</span>
+                        <span class="tech-tag">KMS</span>
+                        <span class="tech-tag">VPC</span>
+                    </div>
+                </div>
+
+                <div class="case-study-card">
+                    <div class="case-study-header">
+                        <div class="case-study-icon">🏥</div>
+                        <div>
+                            <h3>Healthcare スタートアップのインフラ自動化</h3>
+                            <div class="case-study-meta">Healthcare • 従業員20名 • 3ヶ月</div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-challenge">
+                        <h4>課題</h4>
+                        <p>手動でのサーバー管理により、運用工数が増大。障害対応に時間がかかり、サービス品質に影響。</p>
+                    </div>
+                    
+                    <div class="case-study-solution">
+                        <h4>解決策</h4>
+                        <p>Terraform + Ansibleによるインフラ自動化。CloudWatch + PagerDutyによる監視・アラート体制構築。</p>
+                    </div>
+                    
+                    <div class="case-study-results">
+                        <div class="result-item">
+                            <div class="result-number">75%</div>
+                            <div class="result-label">運用工数削減<br><small>月間運用時間</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">85%</div>
+                            <div class="result-label">障害復旧時間<br><small>MTTR短縮</small></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number">90%</div>
+                            <div class="result-label">インフラ構築時間<br><small>新環境構築時間</small></div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-tech">
+                        <span class="tech-tag">Terraform</span>
+                        <span class="tech-tag">Ansible</span>
+                        <span class="tech-tag">CloudWatch</span>
+                        <span class="tech-tag">PagerDuty</span>
+                        <span class="tech-tag">Lambda</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="case-studies-cta">
+                <h3>あなたの課題も解決できます</h3>
+                <p>上記のような成果を、あなたのスタートアップでも実現しませんか？まずは無料相談で、現在の課題をお聞かせください。</p>
+                <a href="#contact" class="btn btn-primary">無料相談を申し込む</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>提供サービス</h2>
+                <p>CTOを実務から解放し、戦略に集中できる環境を作るための包括的な技術支援サービスを提供します。</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>AWS インフラ設計・構築</h3>
+                    <p>スケーラブルで費用対効果の高いAWSインフラを設計・構築します。</p>
+                    <ul class="service-benefits">
+                        <li>コスト最適化されたアーキテクチャ設計</li>
+                        <li>Auto Scalingによる自動スケーリング</li>
+                        <li>高可用性・災害復旧対策</li>
+                        <li>セキュリティベストプラクティス適用</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🐳</div>
+                    <h3>Docker・コンテナ化</h3>
+                    <p>アプリケーションのコンテナ化により、開発・デプロイ効率を向上させます。</p>
+                    <ul class="service-benefits">
+                        <li>環境差異の解消</li>
+                        <li>デプロイ時間の大幅短縮</li>
+                        <li>マイクロサービス化支援</li>
+                        <li>Kubernetes運用サポート</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>CI/CD パイプライン構築</h3>
+                    <p>自動化されたビルド・テスト・デプロイパイプラインを構築します。</p>
+                    <ul class="service-benefits">
+                        <li>GitHub Actions / GitLab CI設定</li>
+                        <li>自動テスト・品質チェック</li>
+                        <li>ブルーグリーンデプロイメント</li>
+                        <li>ロールバック機能実装</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>セキュリティ強化</h3>
+                    <p>エンタープライズレベルのセキュリティ対策を実装します。</p>
+                    <ul class="service-benefits">
+                        <li>AWS WAF・GuardDuty設定</li>
+                        <li>VPC・ネットワークセキュリティ</li>
+                        <li>IAM権限管理最適化</li>
+                        <li>コンプライアンス対応支援</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>監視・ログ管理</h3>
+                    <p>システムの健全性を監視し、問題を早期発見・解決します。</p>
+                    <ul class="service-benefits">
+                        <li>CloudWatch・Datadog設定</li>
+                        <li>アラート・通知システム構築</li>
+                        <li>ログ集約・分析基盤構築</li>
+                        <li>パフォーマンス監視ダッシュボード</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Infrastructure as Code</h3>
+                    <p>Terraformを使用してインフラをコード化し、管理を自動化します。</p>
+                    <ul class="service-benefits">
+                        <li>Terraform・CloudFormation活用</li>
+                        <li>インフラのバージョン管理</li>
+                        <li>環境の一貫性確保</li>
+                        <li>災害復旧時間短縮</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>料金プラン</h2>
+                <p>企業規模と課題に応じて選べる3つのプラン。どのプランも月額固定で、追加費用は一切ありません。</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>スターター</h3>
+                        <div class="pricing-price">¥150,000<span>/月</span></div>
+                        <p>従業員5-15名</p>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="feature">✓ AWS基本構成設計・構築</div>
+                        <div class="feature">✓ Docker化支援</div>
+                        <div class="feature">✓ 基本的なCI/CD構築</div>
+                        <div class="feature">✓ 月2回のオンライン相談</div>
+                        <div class="feature">✓ Slackサポート（平日対応）</div>
+                        <div class="feature">✓ 基本監視設定</div>
+                        <div class="feature">✓ 月次レポート</div>
+                    </div>
+                    <a href="#contact" class="btn btn-outline">相談する</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">人気プラン</div>
+                    <div class="pricing-header">
+                        <h3>プロフェッショナル</h3>
+                        <div class="pricing-price">¥200,000<span>/月</span></div>
+                        <p>従業員15-35名</p>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="feature">✓ スターターの全機能</div>
+                        <div class="feature">✓ 高可用性アーキテクチャ設計</div>
+                        <div class="feature">✓ セキュリティ強化対策</div>
+                        <div class="feature">✓ 詳細監視・アラート設定</div>
+                        <div class="feature">✓ 週1回のオンライン相談</div>
+                        <div class="feature">✓ Slackサポート（24時間対応）</div>
+                        <div class="feature">✓ 緊急時対応サポート</div>
+                        <div class="feature">✓ コスト最適化提案</div>
+                        <div class="feature">✓ 技術チーム向け研修</div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary">相談する</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>エンタープライズ</h3>
+                        <div class="pricing-price">¥300,000<span>/月</span></div>
+                        <p>従業員35-50名</p>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="feature">✓ プロフェッショナルの全機能</div>
+                        <div class="feature">✓ カスタムアーキテクチャ設計</div>
+                        <div class="feature">✓ マルチリージョン対応</div>
+                        <div class="feature">✓ コンプライアンス対応支援</div>
+                        <div class="feature">✓ 専用Slackチャンネル</div>
+                        <div class="feature">✓ オンサイト訪問（月1回）</div>
+                        <div class="feature">✓ CTO・技術責任者向けコンサル</div>
+                        <div class="feature">✓ 技術戦略策定支援</div>
+                        <div class="feature">✓ 採用・組織設計アドバイス</div>
+                    </div>
+                    <a href="#contact" class="btn btn-outline">相談する</a>
+                </div>
+            </div>
+            
+            <div class="pricing-guarantee">
+                <h3>まずは無料相談から始めませんか？</h3>
+                <p>現在の課題をお聞かせください。最適なプランと解決策をご提案いたします。相談は完全無料、営業は一切いたしません。</p>
+                <a href="#contact" class="btn btn-primary">無料相談を申し込む</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>お問い合わせ</h2>
+                <p>技術的な課題について、まずはお気軽にご相談ください。現状をお聞かせいただければ、最適な解決策をご提案いたします。</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-form-container">
+                    <h3>無料相談フォーム</h3>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">お名前 *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">メールアドレス *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company">会社名 *</label>
+                            <input type="text" id="company" name="company" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="companySize">会社規模 *</label>
+                            <select id="companySize" name="companySize" required>
+                                <option value="">選択してください</option>
+                                <option value="1-5">1-5名</option>
+                                <option value="6-15">6-15名</option>
+                                <option value="16-30">16-30名</option>
+                                <option value="31-50">31-50名</option>
+                                <option value="51+">51名以上</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">ご相談内容 *</label>
+                            <textarea id="message" name="message" rows="5" placeholder="現在の技術的な課題や、解決したい問題について詳しくお聞かせください。例：AWSのコストが高い、デプロイに時間がかかる、障害対応に追われている、など" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">無料相談を申し込む</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-methods">
+                        <h3>相談方法</h3>
+                        <div class="contact-method">
+                            <div class="method-icon">📧</div>
+                            <div>
+                                <h4>メール相談</h4>
+                                <p>24時間以内に返信いたします</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">📅</div>
+                            <div>
+                                <h4>オンライン面談</h4>
+                                <p>30分の無料相談セッション</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">💬</div>
+                            <div>
+                                <h4>チャット相談</h4>
+                                <p>リアルタイムでの質問・相談</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-guarantee">
+                        <h3>安心の保証</h3>
+                        <div class="guarantee-item">✓ 相談は完全無料</div>
+                        <div class="guarantee-item">✓ 営業・勧誘は一切なし</div>
+                        <div class="guarantee-item">✓ 秘密保持契約対応</div>
+                        <div class="guarantee-item">✓ 24時間以内に返信</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.name || !data.email || !data.company || !data.companySize || !data.message) {
+                alert('すべての必須項目を入力してください。');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                alert('有効なメールアドレスを入力してください。');
+                return;
+            }
+            
+            // Show success message (in real implementation, you would send to server)
+            alert('お問い合わせありがとうございます。24時間以内にご返信いたします。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
